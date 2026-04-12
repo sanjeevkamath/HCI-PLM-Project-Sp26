@@ -9,5 +9,7 @@ dependencies = [
     "fair-esm>=2.0.0",
     "matplotlib>=3.10.8",
     "numpy>=1.26.4",
+    "pandas>=2.0.0",
+    "streamlit>=1.44.0",
     "torch>=2.10.0",
 ]
