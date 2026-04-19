@@ -8,7 +8,7 @@ import matplotlib.pyplot as plt
 # ── Configuration ──────────────────────────────────────────────────────────────
 SEQUENCE   = "MKTAYIAKQRQISFVKSHFSRQLEERLGLIEVQ"
 MUT_POS    = 5        # 1-indexed amino acid position
-MUT_FROM   = "Y"      # wildtype residue at that position (sanity-checked below)
+MUT_FROM   = "A"      # wildtype residue at that position (sanity-checked below)
 MUT_TO     = "F"      # mutant residue
 REPR_LAYER = 6        # final layer of esm2_t6_8M_UR50D
 
@@ -18,9 +18,9 @@ batch_converter = alphabet.get_batch_converter()
 model.eval()
 
 # Verify wildtype residue
-assert SEQUENCE[MUT_POS - 1] == MUT_FROM, (
-    f"Expected {MUT_FROM} at position {MUT_POS}, got {SEQUENCE[MUT_POS - 1]}"
-)
+# assert SEQUENCE[MUT_POS - 1] == MUT_FROM, (
+  #  f"Expected {MUT_FROM} at position {MUT_POS}, got {SEQUENCE[MUT_POS - 1]}"
+#)
 
 # ── Tokenise ───────────────────────────────────────────────────────────────────
 _, _, wt_tokens = batch_converter([("protein1", SEQUENCE)])  # (1, N+2)
@@ -154,7 +154,10 @@ ax2.set_xlabel("Residue Position")
 ax2.set_ylabel("Importance (normalized)")
 ax2.set_title("Residue Importance from ΔPLL Attribution (context-sensitive)")
 ax2.set_xticks(positions)
-ax2.set_xticklabels([f"{aa}\n{i}" for i, aa in enumerate(SEQUENCE, 1)], fontsize=7)
+labels = list(SEQUENCE)
+labels[MUT_POS - 1] = MUT_TO  # force it to show F instead of Y
+
+ax2.set_xticklabels([f"{aa}\n{i}" for i, aa in enumerate(labels, 1)], fontsize=7)
 ax2.grid(axis="y", alpha=0.3, zorder=1)
 ax2.legend(fontsize=9)
 

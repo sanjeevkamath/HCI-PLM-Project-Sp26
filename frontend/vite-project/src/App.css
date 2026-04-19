@@ -1,0 +1,251 @@
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: linear-gradient(135deg, #fdf2f8 0%, #eef2ff 50%, #f0f9ff 100%);
+  background-attachment: fixed;
+  color: #222;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.page {
+  min-height: 100vh;
+  padding: 36px;
+}
+
+.app-shell {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.title-wrap {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.title {
+  font-size: 48px;
+  font-weight: 700;
+  margin: 0 0 8px 0;
+  padding-bottom: 6px;
+  line-height: 1.15;
+  background: linear-gradient(90deg, #7c3aed, #ec4899);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.5px;
+}
+
+.subtitle {
+  font-size: 16px;
+  color: #6b7280;
+  margin: 0;
+  font-weight: 400;
+}
+
+.main-grid {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.right-column {
+  display: grid;
+  gap: 20px;
+}
+
+.panel {
+  background: #fff;
+  border: 1px solid #d9d9df;
+  border-radius: 18px;
+  padding: 20px;
+}
+
+.panel h2 {
+  text-align: center;
+  color: #5f5b6b;
+  margin-top: 0;
+  margin-bottom: 18px;
+  font-size: 22px;
+}
+
+.label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13px;
+  color: #555;
+  font-weight: 600;
+}
+
+.sequence-box {
+  width: 100%;
+  min-height: 120px;
+  resize: vertical;
+  border: 1px solid #cfcfd6;
+  border-radius: 10px;
+  padding: 10px;
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+
+.mutation-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px;
+}
+
+.input-group input,
+.select-group select {
+  width: 100%;
+  border: 1px solid #cfcfd6;
+  border-radius: 10px;
+  padding: 10px;
+  font-size: 14px;
+}
+
+.controls-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  align-items: end;
+  margin-top: 16px;
+}
+
+.analyze-btn {
+  border: none;
+  background: #4f46e5;
+  color: white;
+  border-radius: 10px;
+  padding: 11px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.analyze-btn:hover {
+  background: #4338ca;
+}
+
+.mutation-tag {
+  margin-top: 14px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #f2f4ff;
+  color: #3f3c88;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.error-text {
+  color: #d11a2a;
+  margin-top: 12px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.empty-box {
+  min-height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px dashed #d0d0d6;
+  border-radius: 12px;
+  color: #777;
+}
+
+.heatmap-wrapper {
+  overflow: auto;
+}
+
+.heatmap-grid {
+  display: grid;
+  gap: 1px;
+  background: #d8d8de;
+  padding: 14px;
+  border-radius: 12px;
+  width: fit-content;
+  margin: 0 auto;
+  overflow: visible;
+}
+
+.corner-cell {
+  background: white;
+}
+
+.axis-cell {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9px;
+  line-height: 1;
+  background: white;
+  color: #555;
+  box-sizing: border-box;
+  overflow: visible;
+}
+
+.top-axis-cell {
+  height: 100%;
+  padding-top: 0;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+.axis-cell-mut {
+  background: #ffe4e6;
+  color: #b91c1c;
+  font-weight: 700;
+  outline: 2px solid #f87171;
+  outline-offset: -2px;
+  border-radius: 4px;
+}
+
+.heatmap-cell {
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.legend {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 12px;
+  font-size: 13px;
+  color: #666;
+}
+
+.legend-bar-diff {
+  width: 180px;
+  height: 14px;
+  border-radius: 999px;
+  background: linear-gradient(to right, #3b82f6, #ffffff, #ef4444);
+  border: 1px solid #d1d5db;
+}
+
+.chart-box {
+  width: 100%;
+  min-height: 380px;
+}
+
+.explanation-text {
+  margin: 0;
+  text-align: center;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #555;
+}
+
+@media (max-width: 1000px) {
+  .main-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .title {
+    font-size: 34px;
+  }
+}
